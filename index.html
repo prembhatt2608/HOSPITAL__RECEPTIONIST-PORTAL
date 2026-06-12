@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reception Desk - A Beautiful Mind Clinic</title>
+
+  <!-- SEO & Branding Meta Tags -->
+  <meta name="description"
+    content="Receptionist check-in and patient notification portal for Dr. Vishal Bhatt at A Beautiful Mind Psychiatry & Sexology Clinic, Rajkot.">
+  <meta name="theme-color" content="#1b75bc">
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Local Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Canvas for animated 3D network background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Top Status Banner -->
+  <div class="status-ticker">
+    <span>
+      <span class="status-pulse"></span>
+      Reception Portal Active &bull; Instant Notification Dispatcher Live
+    </span>
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container header-container">
+      <div class="brand">
+        <img src="logo.png" alt="A Beautiful Mind Logo" class="logo-img">
+        <div class="brand-details">
+          <h1 class="clinic-title">A Beautiful Mind</h1>
+          <span class="clinic-tagline">Psychiatry & Sexology Clinic</span>
+        </div>
+      </div>
+
+      <div class="quick-contact">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-info">
+            <span class="contact-label">Call Doctor</span>
+            <span class="contact-val">+91 90164 10838</span>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-info">
+            <span class="contact-label">Location</span>
+            <span class="contact-val">Rajkot, Gujarat</span>
+          </div>
+        </div>
+
+        <!-- Action to edit notification channel configs -->
+        <button id="open-settings-btn" class="settings-trigger-btn" title="Configure Notification Options"
+          aria-label="Settings">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Grid -->
+  <main class="container">
+    <div class="dashboard-grid">
+
+      <!-- Column 1: Doctor Profile Section -->
+      <section class="card doctor-profile-card">
+        <div class="doctor-hero-bg"></div>
+        <div class="doctor-media-wrapper">
+          <img src="doctor.jpg" alt="Dr. Vishal Bhatt" class="doctor-img">
+          <div class="doctor-meta-primary">
+            <span class="doctor-tag">Consultant</span>
+            <h2 class="doctor-name">Dr. Vishal Bhatt</h2>
+            <div class="doctor-sub">Psychiatrist & Sexologist</div>
+          </div>
+        </div>
+
+        <div class="doctor-profile-body">
+          <div class="doctor-degrees">
+            🎓 M.D. Psychiatry (Gold Medalist), Fellowship in Sexual Medicine
+          </div>
+
+          <div class="doctor-info-list">
+            <div class="info-row">
+              <span class="info-label">Specialization</span>
+              <span class="info-value">Adult Psychiatry, De-addiction & Sexual Health</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Clinic Schedule</span>
+              <span class="info-value">Mon - Sat: 10:00 AM - 1:00 PM<br>05:00 PM - 08:00 PM</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Clinic Contact</span>
+              <span class="info-value">+91 90164 10838</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Experience</span>
+              <span class="info-value">10+ Years of Practice</span>
+            </div>
+          </div>
+
+          <div class="doctor-about">
+            <h3 class="about-title">ℹ️ About Dr. Vishal Bhatt</h3>
+            <p class="about-text">
+              Dr. Vishal Bhatt is a highly regarded Psychiatrist and Sexologist based in Rajkot, Gujarat. Graduating
+              with a Gold Medal in Psychiatry, he has dedicated his career to delivering modern, compassionate mental
+              health and wellness care. Dr. Bhatt specializes in diagnosing and managing psychological conditions,
+              de-addiction therapy, sexual medicine, and intimate counseling, supporting the clinic's core commitment:
+              "Healing the mind, Nurturing intimacy".
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 2: Patient Registration Form -->
+      <section class="card">
+        <div class="form-header">
+          <h2>📝 Receptionist Patient Desk</h2>
+          <span class="form-header-badge">Instant Dispatch Mode</span>
+        </div>
+
+        <form id="patient-form" class="registration-form" novalidate>
+
+          <!-- Patient Name -->
+          <div class="form-group">
+            <label for="patient-name">Patient Full Name <span>*</span></label>
+            <input type="text" id="patient-name" class="form-control" placeholder="Enter patient's name" required>
+            <span class="form-error-msg">Please enter a valid patient name</span>
+          </div>
+
+          <!-- Age & Gender Grid -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="patient-age">Age (Years) <span>*</span></label>
+              <input type="number" id="patient-age" class="form-control" placeholder="Age" min="1" max="120" required>
+              <span class="form-error-msg">Please enter age between 1 and 120</span>
+            </div>
+
+            <div class="form-group">
+              <label>Gender <span>*</span></label>
+              <div class="segmented-control">
+                <input type="radio" id="gender-male" name="gender" value="Male" checked>
+                <label for="gender-male" class="segmented-label">Male</label>
+
+                <input type="radio" id="gender-female" name="gender" value="Female">
+                <label for="gender-female" class="segmented-label">Female</label>
+
+                <input type="radio" id="gender-other" name="gender" value="Other">
+                <label for="gender-other" class="segmented-label">Other</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weight & Mobile Number Grid -->
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="patient-weight">Weight (Optional)</label>
+              <div class="input-with-suffix">
+                <input type="number" id="patient-weight" class="form-control" placeholder="e.g. 70" min="1" max="250">
+                <span class="input-suffix">kg</span>
+              </div>
+              <span class="form-error-msg">Enter a valid weight</span>
+            </div>
+
+            <div class="form-group">
+              <label for="patient-mobile">Mobile Number <span>*</span></label>
+              <input type="tel" id="patient-mobile" class="form-control" placeholder="10-digit number" required>
+              <span class="form-error-msg">Please enter a valid 10-digit mobile number</span>
+            </div>
+          </div>
+
+          <!-- New Case / Old Case Segmented Picker -->
+          <div class="form-group">
+            <label>Case Type <span>*</span></label>
+            <div class="segmented-control segmented-control-case">
+              <input type="radio" id="case-new" name="case-type" value="New Case" checked>
+              <label for="case-new" class="segmented-label">🆕 New Case (First Visit)</label>
+
+              <input type="radio" id="case-old" name="case-type" value="Old Case">
+              <label for="case-old" class="segmented-label">🔄 Old Case (Follow-up)</label>
+            </div>
+          </div>
+
+          <!-- Symptoms / Reason for Visit -->
+          <div class="form-group">
+            <label for="patient-symptoms">Symptoms / Reason for Visit <span>*</span></label>
+            <textarea id="patient-symptoms" class="form-control"
+              placeholder="Describe main complaints, symptoms, or purpose of consultation..." required></textarea>
+            <span class="form-error-msg">Please enter symptoms or reason for visit</span>
+          </div>
+
+          <!-- Form Buttons -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              🚀 Submit Patient Details & Notify Doctor
+            </button>
+            <button type="button" id="clear-form-btn" class="btn btn-secondary">
+              🧹 Clear
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>A Beautiful Mind Clinic</h3>
+          <p>Psychiatry & Sexology Clinic dedicated to healing minds and nurturing intimate relationships with clinical
+            precision.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Address</h4>
+          <p style="font-size: 0.85rem; color: #64748b; line-height: 1.5;">
+            2nd Floor, Sapphire Complex,<br>
+            150 Feet Ring Road, Nr. Kalupur Bank,<br>
+            Nr. KKV Circle, Rajkot - 360005
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Contact & Info</h4>
+          <ul style="padding: 0; margin: 0;">
+            <li style="color: #64748b;">Phone: +91 90164 10838</li>
+            <li style="color: #64748b;">Timings: 10 AM - 1 PM, 5 PM - 8 PM</li>
+            <li style="color: #64748b;">Closed on Sundays</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright-bar">
+        <p>&copy; 2026 A Beautiful Mind Psychiatry & Sexology Clinic. All rights reserved.</p>
+        <p>Developed for Clinic Frontdesk / Receptionist Desk operations.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Configuration Settings Panel -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>⚙️ Configuration Settings</h3>
+        <button id="close-settings-btn" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+          Define how the receptionist notifies Dr. Vishal Bhatt. These parameters are securely stored on your local
+          browser settings.
+        </p>
+
+        <!-- Doctor Notification Channel Choice -->
+        <div class="form-group">
+          <label>Preferred Notification Method</label>
+          <div class="segmented-control">
+            <input type="radio" id="notify-whatsapp" name="notify-method" value="whatsapp" checked>
+            <label for="notify-whatsapp" class="segmented-label">WhatsApp</label>
+
+            <input type="radio" id="notify-email" name="notify-method" value="email">
+            <label for="notify-email" class="segmented-label">Email Client</label>
+
+            <input type="radio" id="notify-both" name="notify-method" value="both">
+            <label for="notify-both" class="segmented-label">Both Actions</label>
+          </div>
+        </div>
+
+        <!-- Doctor Phone Number -->
+        <div class="form-group">
+          <label for="config-doctor-phone">Doctor's WhatsApp Number</label>
+          <input type="tel" id="config-doctor-phone" class="form-control" value="+919016410838">
+          <small style="display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+            Include country code without special characters (e.g., +919016410838).
+          </small>
+        </div>
+
+        <!-- Doctor Email -->
+        <div class="form-group">
+          <label for="config-doctor-email">Doctor's Email Address</label>
+          <input type="email" id="config-doctor-email" class="form-control" value="drvishalbhatt@email.com">
+        </div>
+
+        <!-- Message Templates Section -->
+        <div style="border-top: 1px solid var(--border-color); margin-top: 20px; padding-top: 15px;">
+          <h4 style="font-size: 0.95rem; color: var(--primary-blue); margin-bottom: 12px;">✉️ Message Templates</h4>
+          
+          <!-- Doctor Message Template -->
+          <div class="form-group">
+            <label for="config-doctor-template">Doctor's Notification Template</label>
+            <textarea id="config-doctor-template" class="form-control settings-textarea" rows="4" placeholder="Enter message template..."></textarea>
+            <div class="settings-placeholder-guide">
+              Placeholders: {name}, {age}, {gender}, {weight}, {mobile}, {case_type}, {symptoms}
+            </div>
+          </div>
+
+          <!-- Send Patient WhatsApp Toggle -->
+          <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+            <input type="checkbox" id="config-enable-patient-wa" style="width: 18px; height: 18px; cursor: pointer;">
+            <label for="config-enable-patient-wa" style="margin-bottom: 0; cursor: pointer; font-weight: 600;">Enable Automated Patient WhatsApp</label>
+          </div>
+
+          <!-- Patient Message Template -->
+          <div class="form-group" id="patient-template-group">
+            <label for="config-patient-template">Patient's Welcome Template</label>
+            <textarea id="config-patient-template" class="form-control settings-textarea" rows="3" placeholder="Enter message template..."></textarea>
+            <div class="settings-placeholder-guide">
+              Placeholders: {name}, {case_type}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="save-settings-btn" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">
+          💾 Save Settings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Success Notification Prompt -->
+  <div id="success-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="success-card">
+        <div class="success-icon-container">
+          ✔️
+        </div>
+        <h3 class="success-title">Patient Registered</h3>
+        <p class="success-text">
+          Patient details have been formatted. Choose an action below to trigger the notification dispatch:
+        </p>
+        <div
+          style="background-color: var(--accent-light); padding: 14px; border-radius: var(--radius-sm); margin-bottom: 20px; text-align: left; font-size: 0.8rem; font-family: monospace; border: 1px solid var(--border-color); max-height: 140px; overflow-y: auto;">
+          <strong>Structured Preview:</strong><br>
+          <span id="preview-text" style="white-space: pre-line; display: block; margin-top: 8px;"></span>
+        </div>
+        <div class="modal-actions-grid">
+          <div class="modal-actions-row">
+            <button id="notify-doctor-btn" class="btn btn-primary" style="padding: 12px 10px; font-size: 0.88rem;">
+              👨‍⚕️ Notify Doctor
+            </button>
+            <button id="notify-patient-btn" class="btn btn-success-wa" style="padding: 12px 10px; font-size: 0.88rem;">
+              📲 WhatsApp Patient
+            </button>
+          </div>
+          <button id="close-success-btn" class="btn btn-secondary" style="width: 100%; padding: 10px; font-size: 0.9rem;">
+            Done & Clear Form
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Toast Container for alerts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Script logic -->
+  <script src="app.js"></script>
+</body>
+
+</html>
